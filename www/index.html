@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+     
+    <!-- --------- LINKS MAPA --------- -->
+     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+
+    <style>
+    #mapa-de-usuarios{ height: 300px ;
+                    width : 600px ;}    
+
+    </style> 
+
+    <style>
+        #imgHome{ height: 300px ;}                
+
+    </style> 
+
+</head>
+
+<body>
+
+    <ion-app>
+
+    <!-- --------- RUTEO --------- -->
+
+    <ion-router id="ruteo">
+        <ion-route url="/" component="page-home"></ion-route>
+        <ion-route url="/login" component="page-login"></ion-route>
+        <ion-route url="/registroU" component="page-registroU"></ion-route>
+        <ion-route url="/registroComida" component="page-registroC"></ion-route>
+        <ion-route url="/listado" component="page-listado"></ion-route>
+        <ion-route url="/informe" component="page-informe"></ion-route>
+        <ion-route url="/mapa" component="page-mapa"></ion-route>
+
+
+    </ion-router>
+    <ion-nav></ion-nav>
+
+
+
+      <!-- --------- MENÚ --------- -->
+    <ion-menu content-id="main-content" id="menu">
+        <ion-header>
+            <ion-toolbar color="secondary">
+                <ion-title>Menu Content</ion-title>
+            </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">Elija la opción que desee
+            <ion-item id="btnHomeM" href="/" onclick="cerrarMenu()">
+                <ion-label>Home </ion-label>
+            </ion-item>
+            <ion-item id="btnLoginM" href="/login" onclick="cerrarMenu()">
+                <ion-label>Login</ion-label>
+            </ion-item>
+            <ion-item id="btnRegistroUM" href="/registroU" onclick="cerrarMenu()">
+                <ion-label>Registrar usuario</ion-label>
+            </ion-item>
+            <ion-item id="btnRegistroComidaM" href="/registroComida" onclick="cerrarMenu()">
+                <ion-label>Registrar comida</ion-label>
+            </ion-item>
+            <ion-item id="btnListadoM" href="/listado" onclick="cerrarMenu()">
+                <ion-label>Listar comidas</ion-label>
+            </ion-item>
+            <ion-item id="btnInformeM" href="/informe" onclick="cerrarMenu()">
+                <ion-label>Informe de calorias</ion-label>
+            </ion-item>
+            <ion-item  id="btnMapaM" href="/mapa" onclick="cerrarMenu()">
+                <ion-label>Mapa</ion-label>
+            </ion-item>
+            <ion-item id="btnLogoutM" href="/logout" onclick="cerrarMenu()">
+                <ion-label>Cerrar sesión</ion-label>
+            </ion-item>
+
+
+        </ion-content>
+
+    </ion-menu>
+    <div class="ion-page" id="main-content">
+
+    </div>
+
+      <!-- --------- PANTALLA HOME --------- -->
+
+    <page-home class="ion-page" id="pantalla-home">
+        <ion-header>
+            <ion-toolbar>
+                <ion-buttons slot="start">
+                    <ion-menu-button></ion-menu-button>
+                </ion-buttons>
+                <ion-title>Bienvenido</ion-title>
+            </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+            <h1>Alimentos saludables</h1>
+            <ion-img src="img/home.png" id="imgHome">
+            </ion-img>
+        </ion-content>
+    </page-home>
+
+      <!-- --------- PANTALLA LOGIN --------- -->
+
+    <page-login class="ion-page" id="pantalla-login">
+        <ion-header>
+            <ion-toolbar>
+                <ion-title>Login</ion-title>
+                <ion-buttons slot="start">
+                    <ion-menu-button></ion-menu-button>
+                </ion-buttons>
+            </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+            <ion-item>
+                <ion-input label="Usuario" placeholder="Ingrese usuario" id="txtLoginUsuario"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-input type="password" label="Contraseña" placeholder="Ingrese su contraseña" id="txtLoginPass"></ion-input>
+            </ion-item>
+            <ion-button shape="round" id="btnHacerLogin">Login</ion-button>
+        </ion-content>
+    </page-login>
+
+
+
+      <!-- --------- PANTALLA REGISTRO DE USUARIO --------- -->
+
+
+    <page-registroU class="ion-page" id="pantalla-registroU">
+        <ion-header>
+            <ion-toolbar>
+                <ion-title>Registro de usuario</ion-title>
+                <ion-buttons slot="start">
+                    <ion-menu-button></ion-menu-button>
+                </ion-buttons>
+            </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+          <h1>Registro de usuario</h1>
+
+          <ion-item>
+            <ion-input label="Usuario" placeholder="Ingrese su usuario" id="txtUsuarioRegistro"></ion-input>
+          </ion-item>
+          
+          
+          <ion-item>
+            <ion-input type="password" label="Contraseña" placeholder="Ingrese su constraseña" id="txtPassRegistro"></ion-input>
+          </ion-item>
+          
+          <ion-list>
+            <ion-item>
+              <ion-select label="País" placeholder="Seleccione su país" id="selectPaisRegistro">
+              </ion-select>
+            </ion-item>
+          
+            <ion-item>
+                <ion-input type="number" label="Calorias diarias" placeholder="Ingrese sus calorias diarias" id="numCaloriasRegistroUs"></ion-input>
+            </ion-item>
+          
+          <ion-button shape="round" id="btnHacerRegistroUs">Registrarme</ion-button>
+          </ion-content>
+    </page-registroU>
+
+      
+    <!-- --------- PANTALLA DE REGISTRO DE COMIDA --------- -->
+
+    <page-registroComida class="ion-page" id="pantalla-RegistroComida">
+   
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Registro de comidas</ion-title>
+            <ion-buttons slot="start">
+                <ion-menu-button></ion-menu-button>
+            </ion-buttons>
+        </ion-toolbar>
+
+
+        </ion-header>
+
+            <ion-content class="ion-padding">
+
+              <h1>Registro de comida</h1>
+              
+
+                <ion-item>
+                  <ion-select label="Alimento" placeholder="Seleccione un alimento" id="selectAlimentoRC">
+                  </ion-select>
+                </ion-item>
+
+                <ion-item>
+                    <ion-input type="number" label="Cantidad" placeholder="Ingrese la cantidad ingerida" id="numCantidadRC"></ion-input>
+                </ion-item>
+
+
+
+
+              <ion-item>
+                <ion-input label="Fecha" type="date" id="dateTimeRC"></ion-input> 
+                <script>
+
+                    var inputFecha = document.getElementById('dateTimeRC');
+
+
+                    var fechaActual = new Date().toISOString().split('T')[0];
+                
+
+                    inputFecha.max = fechaActual;
+                </script>
+            </ion-item>
+            
+
+              <ion-button shape="round" id="btnRegistarComida">Registar</ion-button>
+
+            </ion-content>
+
+
+    </page-registroComida>
+
+        <!-- --------- PANTALLA DE LISTADO DE COMIDAS--------- -->
+   
+   
+        <page-listado class="ion-page" id="pantalla-Listado">
+   
+            <ion-header>
+    
+              <ion-toolbar>
+                <ion-title>Listado</ion-title>
+                <ion-buttons slot="start">
+                    <ion-menu-button></ion-menu-button>
+                </ion-buttons>
+            </ion-toolbar>
+    
+    
+            </ion-header>
+
+           
+
+            <ion-item>
+                <ion-input label="Fecha inicial" type="date" id="dateTime1Listado"></ion-input> 
+                <script>
+                    var inputFecha = document.getElementById('dateTime1Listado');
+                    var fechaActual = new Date().toISOString().split('T')[0];
+                    inputFecha.max = fechaActual;
+                </script>
+            </ion-item>
+            
+
+            <ion-item>
+                <ion-input label="Fecha final" type="date" id="dateTime2Listado"></ion-input> 
+                <script>
+                    var inputFecha = document.getElementById('dateTime2Listado');
+                    var fechaActual = new Date().toISOString().split('T')[0];
+                    inputFecha.max = fechaActual;
+                </script>
+            </ion-item>
+            
+         
+              <ion-button shape="round" id="btnMostrarListado">Mostrar Listado</ion-button>
+    
+            <ion-content class="ion-padding" id="contenedorListado"> </ion-content>
+    
+    
+    
+    
+          </page-listado>   
+
+   
+       <!-- --------- PANTALLA DE INFORME--------- -->
+   
+       <page-informe class="ion-page" id="pantalla-Informe">
+   
+        <ion-header>
+
+          <ion-toolbar>
+            <ion-title>Informe de calorias</ion-title>
+            <ion-buttons slot="start">
+                <ion-menu-button></ion-menu-button>
+            </ion-buttons>
+        </ion-toolbar>
+
+        </ion-header>
+
+            <ion-content class="ion-padding">
+
+              <h1>Informe de calorias</h1>
+
+              <ion-item>
+                <ion-p label="Calorias totales: " id="txtCaloriasTotales"></ion-p>
+              </ion-item>
+
+              <ion-item>
+                <ion-p label="Calorias diarias: " id="txtCaloriasDiarias"></ion-p>
+              </ion-item>
+
+            </ion-content>
+
+
+      </page-informe>
+
+       <!-- --------- PANTALLA DE MAPA--------- -->
+   
+       <page-mapa class="ion-page" id="pantalla-Mapa">
+   
+        <ion-header>
+
+          <ion-toolbar>
+            <ion-title>Mapa</ion-title>
+            <ion-buttons slot="start">
+                <ion-menu-button></ion-menu-button>
+            </ion-buttons>
+        </ion-toolbar>
+
+
+        </ion-header>
+
+            <ion-content class="ion-padding">
+            <div>
+                <h1>Mapa</h1>
+
+                <ion-item>
+                    <ion-input id="txtFiltroMapa" type="number" label="Minima cantidad de usuarios por pais"></ion-input>
+                </ion-item>
+            </div>
+
+            <ion-button id="btnMostrarMapa" expand="block" color="warning">Buscar</ion-button>
+            <br>
+
+
+         
+              <div id="mapa-de-usuarios"></div>
+              <br> <br> <br>
+
+            </ion-content>
+
+
+    </page-mapa>
+
+    </ion-app>
+    <script src="js/codigo.js"></script> 
+</body>
+
+</html>
